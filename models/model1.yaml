@@ -1,0 +1,22 @@
+title: model1
+x-stoplight:
+  id: t00ifdm82p0lb
+type: object
+properties:
+  id:
+    type: string
+    x-stoplight:
+      id: h2ymcoj6qfdep
+  test1:
+    type: string
+    x-stoplight:
+      id: g1zkp82u3zxtt
+  test2:
+    type: string
+    x-stoplight:
+      id: yc4o6cmjdvgfj
+  test3:
+    type: string
+    x-stoplight:
+      id: icujp4gujorc3
+description: model1

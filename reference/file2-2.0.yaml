@@ -1,0 +1,459 @@
+swagger: '2.0'
+x-stoplight:
+  id: vd7cfe2coypuo
+info:
+  title: file2-2.0
+  version: '1.0'
+  description: |-
+    # endpoint
+    [copy head](../reference/file2-2.0.yaml/paths/~1users~1{userId}/head)
+
+    [relative put](file2-2.0.yaml/paths/~1users~1{userId}/put)
+
+    # API schema 
+
+    [copy api schema check1](../reference/file2-2.0.yaml/definitions/check1)
+
+    [relative schema user](file2-2.0.yaml/definitions/User)
+
+    # local model 
+    [model1 copy](../models/model1.yaml)
+
+    [relative model1](../models/model2.json)
+
+
+    # Article
+
+    [copy article new1](../docs/new1.md)
+
+     [copy relative path](hello.md)
+
+     # other files
+    [copy get check2-3.0](../reference/check2-3.0.json/paths/~1copy~1{get}~1{check}/get)
+     
+    [relative path file3post](file3-3.0.yaml/paths/~1user/post)
+
+    [copy file1-3.1 api schema mynew](../reference/file1-3.1.yaml/components/schemas/mynew)
+host: 'localhost:3000'
+schemes:
+  - http
+produces:
+  - application/json
+consumes:
+  - application/json
+paths:
+  '/users/{userId}':
+    parameters:
+      - type: string
+        name: userId
+        in: path
+        required: true
+      - type: string
+        name: userId
+        in: path
+        required: true
+      - type: integer
+        name: userId
+        in: path
+        required: true
+        description: Id of an existing user.
+    get:
+      summary: Get User Info by User ID
+      tags: []
+      responses:
+        '200':
+          description: |-
+            User Found
+
+            # endpoint
+            [copy head](../reference/file2-2.0.yaml/paths/~1users~1{userId}/head)
+
+            [relative put](file2-2.0.yaml/paths/~1users~1{userId}/put)
+
+            # API schema 
+
+            [copy api schema check1](../reference/file2-2.0.yaml/definitions/check1)
+
+            [relative schema user](file2-2.0.yaml/definitions/User)
+
+            # local model 
+            [local model copy](../models/model1.yaml)
+
+            [relative model](../models/model2.json)
+
+
+            # Article
+
+            [copy article new1](../docs/new1.md)
+
+             [copy relative path](hello.md)
+
+             # other files
+            [copy get check2-3.0](../reference/check2-3.0.json/paths/~1copy~1{get}~1{check}/get)
+             
+            [relative path file3post](file3-3.0.yaml/paths/~1user/post)
+
+            [copy file1-3.1 api schema mynew](../reference/file1-3.1.yaml/components/schemas/mynew)
+          schema:
+            $ref: '#/definitions/User'
+          examples:
+            Get User Alice Smith:
+              id: 142
+              firstName: Alice
+              lastName: Smith
+              email: alice.smith@gmail.com
+              dateOfBirth: '1997-10-31'
+              emailVerified: true
+              signUpDate: '2019-08-24'
+        '404':
+          description: User Not Found
+          schema:
+            type: 'null'
+          examples: {}
+      operationId: get-users-userId
+      description: |-
+        Retrieve the information of the user with the matching user ID.
+
+        # endpoint
+        [copy head](../reference/file2-2.0.yaml/paths/~1users~1{userId}/head)
+
+        [relative put](file2-2.0.yaml/paths/~1users~1{userId}/put)
+
+        # API schema 
+
+        [copy api schema check1](../reference/file2-2.0.yaml/definitions/check1)
+
+        [relative schema user](file2-2.0.yaml/definitions/User)
+
+        # local model 
+        [local model copy](../models/model1.yaml)
+
+        [relative model](../models/model2.json)
+
+
+        # Article
+
+        [copy article new1](../docs/new1.md)
+
+         [copy relative path](hello.md)
+
+         # other files
+        [copy get check2-3.0](../reference/check2-3.0.json/paths/~1copy~1{get}~1{check}/get)
+         
+        [relative path file3post](file3-3.0.yaml/paths/~1user/post)
+
+        [copy file1-3.1 api schema mynew](../reference/file1-3.1.yaml/components/schemas/mynew)
+      x-stoplight:
+        id: ruzm2qna96j4q
+    patch:
+      summary: Update User Information
+      operationId: patch-users-userId
+      responses:
+        '200':
+          description: User Updated
+          schema:
+            $ref: '#/definitions/User'
+          examples:
+            Update User Rebecca Baker:
+              id: 13
+              firstName: Rebecca
+              lastName: Baker
+              email: rebecca@gmail.com
+              dateOfBirth: '1985-10-02'
+              emailVerified: false
+              createDate: '2019-08-24'
+        '404':
+          description: User Not Found
+          schema:
+            type: 'null'
+        '409':
+          description: Email Already Taken
+          schema:
+            type: 'null'
+      description: Update the information of an existing user.
+      parameters:
+        - in: body
+          name: body
+          schema:
+            type: object
+            properties:
+              firstName:
+                type: string
+              lastName:
+                type: string
+              email:
+                type: string
+                description: 'If a new email is given, the user''s email verified property will be set to false.'
+              dateOfBirth:
+                type: string
+          description: Patch user properties to update.
+          x-examples:
+            Update First Name:
+              firstName: Rebecca
+            Update Email:
+              email: rebecca@gmail.com
+            Update Last Name & Date of Birth:
+              lastName: Baker
+              dateOfBirth: '1985-10-02'
+      x-stoplight:
+        id: n8tq6om22u8ou
+    head:
+      summary: check1 Your HEAD endpoint
+      tags: []
+      responses:
+        '200':
+          description: |-
+            OK
+            # endpoint
+            [copy get](../reference/file2-2.0.yaml/paths/~1users~1{userId}/get)
+
+            [relative put](file2-2.0.yaml/paths/~1users~1{userId}/put)
+
+            # API schema 
+
+            [copy api schema check1](../reference/file2-2.0.yaml/definitions/check1)
+
+            [relative schema user](file2-2.0.yaml/definitions/User)
+
+            # local model 
+            [model1 copy](../models/model1.yaml)
+
+            [relative model1](../models/model2.json)
+
+
+            # Article
+
+            [copy article new1](../docs/new1.md)
+
+             [copy relative path](hello.md)
+
+             # other files
+            [copy get check2-3.0](../reference/check2-3.0.json/paths/~1copy~1{get}~1{check}/get)
+             
+            [relative path file3post](file3-3.0.yaml/paths/~1user/post)
+
+            [copy file1-3.1 api schema mynew](../reference/file1-3.1.yaml/components/schemas/mynew)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+      operationId: head-users-userId
+      x-stoplight:
+        id: 5pgifmhqle6bg
+      description: |-
+        # endpoint
+        [copy get](../reference/file2-2.0.yaml/paths/~1users~1{userId}/get)
+
+        [relative put](file2-2.0.yaml/paths/~1users~1{userId}/put)
+
+        # API schema 
+
+        [copy api schema check1](../reference/file2-2.0.yaml/definitions/check1)
+
+        [relative schema user](file2-2.0.yaml/definitions/User)
+
+        # local model 
+        [model1 copy](../models/model1.yaml)
+
+        [relative model1](../models/model2.json)
+
+
+        # Article
+
+        [copy article new1](../docs/new1.md)
+
+         [copy relative path](hello.md)
+
+         # other files
+        [copy get check2-3.0](../reference/check2-3.0.json/paths/~1copy~1{get}~1{check}/get)
+         
+        [relative path file3post](file3-3.0.yaml/paths/~1user/post)
+
+        [copy file1-3.1 api schema mynew](../reference/file1-3.1.yaml/components/schemas/mynew)
+    put:
+      summary: check1 Your PUT endpoint
+      tags: []
+      responses: {}
+      operationId: put-users-userId
+      x-stoplight:
+        id: bw39y4mgc0lb3
+      parameters:
+        - in: body
+          name: body
+          schema:
+            type: object
+            properties:
+              cfff:
+                type: string
+                x-stoplight:
+                  id: 04rqs1nokc4cv
+          description: |-
+            # endpoint
+            [copy head](../reference/file2-2.0.yaml/paths/~1users~1{userId}/head)
+
+            [relative get](file2-2.0.yaml/paths/~1users~1{userId}/get)
+
+            # API schema 
+
+            [copy api schema check1](../reference/file2-2.0.yaml/definitions/check1)
+
+            [relative schema user](file2-2.0.yaml/definitions/User)
+
+            # Article
+
+            [copy article new1](../docs/new1.md)
+
+             [copy relative path](hello.md)
+
+             # other files
+            [copy get check2-3.0](../reference/check2-3.0.json/paths/~1copy~1{get}~1{check}/get)
+             
+            [relative path file3post](file3-3.0.yaml/paths/~1user/post)
+
+            [copy file1-3.1 api schema mynew](../reference/file1-3.1.yaml/components/schemas/mynew)
+  /user:
+    post:
+      summary: Create New User
+      operationId: post-user
+      responses:
+        '200':
+          description: User Created
+          schema:
+            $ref: '#/definitions/User'
+        '400':
+          description: Missing Required Information
+          schema:
+            type: 'null'
+        '409':
+          description: Email Already Taken
+          schema:
+            type: 'null'
+      description: Create a new user.
+      parameters:
+        - in: body
+          name: body
+          schema:
+            type: object
+            properties:
+              firstName:
+                type: string
+              lastName:
+                type: string
+              email:
+                type: string
+              dateOfBirth:
+                type: string
+                format: date
+            required:
+              - firstName
+              - lastName
+              - email
+              - dateOfBirth
+          description: Post the necessary fields for the API to create a new user.
+          x-examples:
+            Create User Bob Fellow:
+              firstName: Bob
+              lastName: Fellow
+              email: bob.fellow@gmail.com
+              dateOfBirth: '1996-08-24'
+      x-stoplight:
+        id: 9e5nun3pelju2
+definitions:
+  User:
+    title: User
+    type: object
+    properties:
+      id:
+        type: integer
+        description: Unique identifier for the given user.
+        x-stoplight:
+          id: 8mm5vke2vh9vc
+      firstName:
+        type: string
+        x-stoplight:
+          id: 61re5a75wwcez
+      lastName:
+        type: string
+        x-stoplight:
+          id: v4817dydq4c7z
+      email:
+        type: string
+        format: email
+        x-stoplight:
+          id: x24jd5jrlb9xa
+      dateOfBirth:
+        type: string
+        format: date
+        example: '1997-10-31'
+        x-stoplight:
+          id: 4g1gyvoez9b9l
+      emailVerified:
+        type: boolean
+        description: Set to true if the user's email has been verified.
+        x-stoplight:
+          id: hg8a9bauhiyq3
+      createDate:
+        type: string
+        format: date
+        description: The date that the user was created.
+        x-stoplight:
+          id: 4kgc5ple8g4qr
+    required:
+      - id
+      - firstName
+      - lastName
+      - email
+      - emailVerified
+    x-stoplight:
+      id: 2whml8z53u7qb
+  check1:
+    title: check1
+    x-stoplight:
+      id: b9quq4jzpwu42
+    type: object
+    properties:
+      id:
+        type: string
+        x-stoplight:
+          id: 4x4qqo6wkuzqe
+      test1:
+        type: string
+        x-stoplight:
+          id: w7k7hopc0ki69
+      test2:
+        type: integer
+        x-stoplight:
+          id: 33nn651luo89j
+      test3:
+        type: array
+        x-stoplight:
+          id: 22f49edcv8ul7
+        items:
+          x-stoplight:
+            id: 2crwxctr0od0u
+          type: number
+      test4:
+        type: boolean
+        x-stoplight:
+          id: l4ak13chwvhmm
+    description: check1
+  check2:
+    title: check2
+    x-stoplight:
+      id: ejvpio8q84qdo
+    type: object
+    properties:
+      id:
+        type: string
+      test1:
+        type: string
+      test2:
+        type: integer
+      test3:
+        type: array
+        items:
+          type: number
+      test4:
+        type: boolean
+    description: check1

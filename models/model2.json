@@ -1,0 +1,28 @@
+{
+  "title": "model2",
+  "x-stoplight": {
+    "id": "7lbweu33jiy2h"
+  },
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "x-stoplight": {
+        "id": "xxomvpn08sb19"
+      }
+    },
+    "refer1": {
+      "type": "array",
+      "x-stoplight": {
+        "id": "zo80mg3vmnlli"
+      },
+      "items": {
+        "$ref": "./model1.yaml",
+        "x-stoplight": {
+          "id": "cjx7c541t3757"
+        }
+      }
+    }
+  },
+  "description": "model2"
+}
